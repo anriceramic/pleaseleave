@@ -1,0 +1,196 @@
+:root {
+  --musta: #090807;
+  --tumma: #131010;
+  --viiva: #2a2220;
+  --savi: #b5654a;
+  --savi-vaalea: #d08a70;
+  --punainen: #d4231c;
+  --teksti: #ece4d8;
+  --himmea: #a89c8e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Segoe UI", system-ui, sans-serif;
+  --nav: 52px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav); }
+body { background: var(--musta); color: var(--teksti); font-family: var(--sans); line-height: 1.6; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+
+h1, h2, h3, .logline, .dialogi, .iso-sitaatti { font-family: var(--serif); font-weight: normal; }
+h1 { font-size: clamp(54px, 9vw, 132px); line-height: .9; letter-spacing: -.02em; }
+h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; margin-bottom: .6em; }
+h3 { font-size: 22px; line-height: 1.25; margin-bottom: .4em; color: var(--savi-vaalea); }
+p { font-size: clamp(16px, 1.15vw, 18px); margin-bottom: .9em; max-width: 40em; }
+strong { font-weight: 600; color: #fff; }
+
+.ylarivi {
+  font-size: 12px; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--savi-vaalea); margin-bottom: 1.4em;
+}
+.johdanto { color: var(--himmea); max-width: 46em; }
+.huom { font-size: 14px; color: var(--himmea); margin-top: 1em; }
+.taydenna { background: #fff36b; color: #000; padding: 1px 7px; font-size: .9em; white-space: nowrap; }
+
+/* Top nav */
+.ylanav {
+  position: sticky; top: 0; z-index: 20;
+  height: var(--nav);
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 4vw;
+  background: rgba(9,8,7,.92);
+  border-bottom: 1px solid var(--viiva);
+}
+.ylanav a { text-decoration: none; font-size: 14px; color: var(--himmea); }
+.ylanav a:hover, .ylanav a:focus-visible { color: var(--teksti); }
+.ylanav .nimi { font-family: var(--serif); font-size: 18px; color: var(--teksti); white-space: nowrap; }
+.linkit { display: flex; gap: 20px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.linkit::-webkit-scrollbar { display: none; }
+.linkit a { white-space: nowrap; }
+
+/* Sections */
+.osio { padding: clamp(64px, 10vh, 120px) 6vw; }
+.musta { background: var(--musta); }
+.tumma { background: var(--tumma); }
+.sisa { max-width: 1240px; margin: 0 auto; }
+.jako { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; }
+.jako.kuva-vasen { grid-template-columns: .9fr 1.1fr; align-items: center; }
+
+/* 1 Hero */
+.hero { background: var(--musta); padding: clamp(40px, 7vh, 80px) 4vw clamp(48px, 8vh, 96px); text-align: center; }
+.hero-otsikko { margin-bottom: clamp(24px, 4vh, 44px); }
+.hero-otsikko .ylarivi { margin-bottom: 1.2em; }
+.hero-kuva { position: relative; max-width: min(1280px, calc((100vh - 230px) * 1.778)); margin: 0 auto; }
+.hero-kuva img { display: block; width: auto; height: auto; max-width: 100%; max-height: 62vh; margin: 0 auto; object-fit: contain; }
+.ai-merkki {
+  position: absolute; right: 10px; bottom: 10px;
+  font-size: 12px; line-height: 1.4; letter-spacing: .02em; text-align: left;
+  color: rgba(236,228,216,.85); background: rgba(9,8,7,.72); padding: 4px 10px;
+}
+.hero p { margin-left: auto; margin-right: auto; }
+.hero-teksti { max-width: 860px; margin: clamp(28px, 5vh, 48px) auto 0; }
+.logline { font-size: clamp(22px, 2.3vw, 34px); line-height: 1.32; margin: 0 auto .9em; max-width: none; }
+.tekijat { font-size: 14px; color: var(--himmea); margin: 0 auto; max-width: none; }
+
+/* 2 Facts */
+.faktat { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 2.4em; }
+.faktat li { padding: 1.4em 1.4em 0 0; display: flex; flex-direction: column; gap: .3em; }
+.faktat li + li { padding-left: 1.4em; }
+.faktat .luku { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--punainen); }
+.faktat span + span { font-size: 15px; color: var(--himmea); }
+
+/* 3 Story */
+.dialogi {
+  font-size: clamp(18px, 1.5vw, 22px); font-style: italic; line-height: 1.45;
+  border-left: 2px solid var(--punainen); padding-left: 1em; margin: 1.6em 0 0;
+}
+.dialogi .lahde { display: block; font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--himmea); margin-top: .8em; }
+.naytokset { list-style: none; }
+.naytokset li { border-top: 1px solid var(--viiva); padding: 1.3em 0 .6em; }
+.naytokset li:last-child { border-bottom: 1px solid var(--viiva); }
+.naytokset .otsakkeet { font-size: 14px; color: var(--teksti); letter-spacing: .02em; margin-bottom: .4em; }
+.naytokset p { color: var(--himmea); }
+
+/* 4 Characters */
+.hahmot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 2em; }
+.hahmo p { font-size: 15px; color: var(--himmea); }
+.hahmo h3 { margin-top: .8em; font-size: 20px; }
+.rajaus { aspect-ratio: 3 / 4; background-color: #000; background-repeat: no-repeat; }
+.r-tytto      { background-image: url(kuvat/tytto.png); background-size: 130% auto; background-position: 15% 67%; }
+.r-kissa      { background-image: url(kuvat/kissa.png); background-size: 85% auto; background-position: 50% 55%; }
+.r-demonit    { background-image: url(kuvat/demoni.png); background-size: 100% auto; background-position: 50% 50%; }
+.r-paholainen { background-image: url(kuvat/paholainen.png); background-size: 100% auto; background-position: 50% 50%; }
+
+/* 5 Sculptures */
+.veistokset { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; margin-top: 2em; align-items: start; }
+.ruudukko { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ruudukko figure, .kiertovideot figure { position: relative; }
+.ruudukko img { width: 100%; aspect-ratio: 3 / 3.4; object-fit: cover; }
+.ruudukko figcaption, .kiertovideot figcaption {
+  position: absolute; left: 0; bottom: 0;
+  padding: 3px 8px; font-size: 12px; letter-spacing: .03em;
+  background: rgba(9,8,7,.82);
+}
+.kiertovideot { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.kiertovideot figcaption { display: none; }
+.kiertovideot video { width: 100%; aspect-ratio: 1 / .9; object-fit: cover; background: #000; }
+
+/* 6 Formats */
+.formaatit { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 2.2em; border-top: 2px solid var(--savi); }
+.formaatit article { padding: 1.6em 1.6em 1em 0; }
+.formaatit article + article { padding-left: 1.6em; border-left: 1px solid var(--viiva); }
+.formaatit .ala { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--himmea); margin-bottom: 1.2em; }
+.formaatit dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--savi-vaalea); margin-top: 1em; }
+.formaatit dd { font-size: 15px; color: var(--teksti); margin-top: .3em; }
+.formaatit .avoin { font-size: 14px; color: var(--himmea); margin-top: 1.2em; }
+
+/* 7 Prototype */
+.pelivideo { width: 100%; max-height: 72vh; background: #000; margin-top: 1em; }
+
+/* 8 Status */
+.kaksi { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; margin-top: 1.4em; }
+.kaksi > div { border-top: 1px solid var(--viiva); padding-top: 1.2em; }
+.pisteet { list-style: none; }
+.pisteet li { font-size: clamp(16px, 1.15vw, 18px); padding: .4em 0 .4em 1.5em; position: relative; }
+.pisteet li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 10px; height: 1px; background: var(--punainen); }
+.tiedot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 4vw; margin-top: 3em; }
+.tiedot > div { border-top: 1px solid var(--viiva); padding: 1em 0 1.2em; }
+.tiedot dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--savi-vaalea); margin-bottom: .4em; }
+.tiedot dd { font-size: 15px; color: var(--himmea); }
+
+/* 9 Creators */
+.tekijakuva { width: 100%; max-height: 80vh; object-fit: cover; }
+.iso-sitaatti { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.12; margin: 1.2em 0 .8em; }
+.yhteys { font-size: 18px; }
+
+.alaosa { border-top: 1px solid var(--viiva); padding: 28px 6vw 40px; }
+.alaosa p { font-size: 13px; color: var(--himmea); max-width: none; margin-bottom: .4em; }
+
+@media (max-width: 1100px) {
+  .hahmot { grid-template-columns: repeat(2, 1fr); }
+  .formaatit { grid-template-columns: 1fr 1fr; }
+  .formaatit article:nth-child(3) { padding-left: 0; border-left: none; }
+  .formaatit article:nth-child(n+3) { border-top: 1px solid var(--viiva); }
+  .veistokset { grid-template-columns: 1fr; }
+  .kiertovideot { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .ylanav { gap: 14px; padding: 0 16px; }
+  .ylanav .nimi { display: none; }
+  .linkit { margin-left: 0; gap: 16px; }
+  .osio { padding: 56px 20px; }
+  .hero { padding: 32px 0 48px; }
+  .hero-otsikko, .hero-teksti { padding: 0 20px; }
+  .ai-merkki { position: static; display: block; font-size: 11px; padding: 6px 20px 0; background: none; color: var(--himmea); }
+  .jako, .jako.kuva-vasen, .kaksi, .tiedot, .formaatit { grid-template-columns: 1fr; }
+  .faktat { grid-template-columns: 1fr 1fr; }
+  .faktat li:nth-child(3) { padding-left: 0; }
+  .faktat li:nth-child(n+3) { padding-top: 1.2em; }
+  .faktat .luku { font-size: 44px; }
+  .hahmot { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .formaatit article, .formaatit article + article { padding: 1.4em 0 1em; border-left: none; }
+  .formaatit article + article { border-top: 1px solid var(--viiva); }
+  .kiertovideot { grid-template-columns: 1fr 1fr; }
+}
+
+/* Suurennus: The art -osion kuvat ja videot (katselu.js) */
+.katselu-kaytossa #sculptures figure img, .katselu-kaytossa #sculptures figure video { cursor: zoom-in; }
+.katselu-auki { overflow: hidden; }
+#katselu { position: fixed; inset: 0; z-index: 10000; background: rgba(5,4,3,.94); display: flex; align-items: center; justify-content: center; padding: 4vh 64px; }
+#katselu[hidden] { display: none; }
+.katselu-sisalto { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.katselu-sisalto img, .katselu-sisalto video { max-width: 92vw; max-height: 86vh; width: auto; height: auto; object-fit: contain; background: #000; }
+.katselu-sisalto figcaption { position: static; background: none; font-size: 14px; color: var(--himmea); letter-spacing: .03em; }
+#katselu button { position: absolute; background: none; border: 0; color: #f1e9dc; cursor: pointer; font: 300 44px/1 var(--serif); padding: 8px 14px; opacity: .75; }
+#katselu button:hover, #katselu button:focus-visible { opacity: 1; }
+.katselu-kiinni { top: 10px; right: 14px; }
+.katselu-ed { left: 8px; top: 50%; transform: translateY(-50%); font-size: 64px !important; }
+.katselu-seur { right: 8px; top: 50%; transform: translateY(-50%); font-size: 64px !important; }
+@media (max-width: 700px) { #katselu { padding: 4vh 8px; } .katselu-ed, .katselu-seur { font-size: 44px !important; } }
+#katselu .katselu-vaihda { position: static; font: 15px/1 "Segoe UI", system-ui, sans-serif; background: #b5654a; color: #fff; border-radius: 5px; padding: 9px 16px; opacity: 1; }
+.hahmo-lainaus { margin: .9em 0 0; padding-left: .8em; border-left: 2px solid var(--punainen); font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.4; color: var(--teksti, #f1e9dc); }
+.hahmo-lainaus cite { display: block; margin-top: .35em; font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--himmea); }
+.yhteys-palkki { display: inline-block; background: var(--punainen); color: #fff; padding: 4px 12px; font-size: .95em; }
+.yhteys .taydenna { display: inline-block; background: var(--punainen); color: #fff; padding: 4px 12px; font-size: .95em; }
